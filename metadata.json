@@ -1,6 +1,6 @@
 {
-  "name": "WhatsPurge - WhatsApp Junk Cleaner & Storage Manager",
-  "description": "Smart WhatsApp cleaner to detect and remove hidden junk, temporary status cache, duplicate forwards, large videos, voice notes, and old backup databases.",
+  "name": "Wpurge - Phone Cleaner & Storage Manager",
+  "description": "Wpurge is a smart Phone Cleaner and Storage Cleaner built to help you Free Up Space effortlessly. Use the Junk Cleaner, Cache Cleaner, and Large Files finder to inspect temp cache, duplicate media, and heavy files safely.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

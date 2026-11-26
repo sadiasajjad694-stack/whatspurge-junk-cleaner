@@ -10,12 +10,12 @@ interface ScannerModalProps {
 }
 
 const SCAN_STEPS = [
-  { folder: '/Android/media/com.whatsapp/WhatsApp/Media/.Statuses', label: 'Checking hidden status cache...' },
-  { folder: '/WhatsApp/Media/WhatsApp Video/Sent', label: 'Analyzing large forwarded videos and sent copies...' },
-  { folder: '/WhatsApp/Media/WhatsApp Images', label: 'Computing image hashes for duplicate detection...' },
-  { folder: '/WhatsApp/Databases', label: 'Auditing redundant 7-day database backups...' },
-  { folder: '/WhatsApp/Media/WhatsApp Voice Notes', label: 'Scanning OPUS voice notes and audio logs...' },
-  { folder: '/WhatsApp/Media/.Shared/temp', label: 'Detecting orphaned stream chunks and crash dumps...' },
+  { folder: '/Android/media/Storage/.Statuses', label: 'Checking hidden status and thumbnail cache...' },
+  { folder: '/Storage/Media/Videos/Sent', label: 'Analyzing large forwarded videos and sent copies...' },
+  { folder: '/Storage/Media/Images', label: 'Computing image hashes for duplicate detection...' },
+  { folder: '/Storage/Backups', label: 'Auditing redundant 7-day database backups...' },
+  { folder: '/Storage/Media/Voice Notes', label: 'Scanning voice notes and audio logs...' },
+  { folder: '/Storage/Media/.Shared/temp', label: 'Detecting orphaned stream chunks and temp cache...' },
 ];
 
 export const ScannerModal: React.FC<ScannerModalProps> = ({
@@ -76,10 +76,10 @@ export const ScannerModal: React.FC<ScannerModalProps> = ({
             </div>
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Deep WhatsApp Storage Scanner
+                Deep Phone Storage &amp; Junk Cleaner
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Auditing internal directories and duplicate media
+                Auditing internal directories, cache, and duplicate media
               </p>
             </div>
           </div>

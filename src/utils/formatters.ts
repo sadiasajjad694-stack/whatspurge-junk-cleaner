@@ -69,21 +69,21 @@ export function getCategoryLabel(category: MediaCategory): string {
 export function getCategoryFolder(category: MediaCategory): string {
   switch (category) {
     case 'images':
-      return '/WhatsApp/Media/WhatsApp Images';
+      return '/Storage/Media/Images';
     case 'videos':
-      return '/WhatsApp/Media/WhatsApp Video';
+      return '/Storage/Media/Video';
     case 'voice_notes':
-      return '/WhatsApp/Media/WhatsApp Voice Notes';
+      return '/Storage/Media/Voice Notes';
     case 'documents':
-      return '/WhatsApp/Media/WhatsApp Documents';
+      return '/Storage/Media/Documents';
     case 'statuses':
-      return '/WhatsApp/Media/.Statuses';
+      return '/Storage/Media/.Statuses';
     case 'stickers':
-      return '/WhatsApp/Media/WhatsApp Stickers';
+      return '/Storage/Media/Stickers';
     case 'backups':
-      return '/WhatsApp/Databases';
+      return '/Storage/Backups';
     case 'cache':
-      return '/WhatsApp/Media/.Shared/temp';
+      return '/Storage/Media/.Shared/temp';
   }
 }
 

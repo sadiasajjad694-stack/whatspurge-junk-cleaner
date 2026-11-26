@@ -95,7 +95,7 @@ export const UploadFolderModal: React.FC<UploadFolderModalProps> = ({
             </div>
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Inspect Real WhatsApp Media &amp; Files
+                Inspect Real Phone Media &amp; Files
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Analyze your actual device files, calculate sizes, and detect duplicates
@@ -149,10 +149,10 @@ export const UploadFolderModal: React.FC<UploadFolderModalProps> = ({
           >
             <FolderUp className="w-10 h-10 text-emerald-500 mx-auto mb-3" />
             <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-              Drag &amp; drop WhatsApp folder or files here
+              Drag &amp; drop phone folder or files here
             </h4>
             <p className="text-xs text-slate-400 mb-4 max-w-xs mx-auto">
-              Drop your phone's WhatsApp backup folder or media files to run live duplicate &amp; junk analysis.
+              Drop your phone's storage folder or media files to run live duplicate &amp; Junk Cleaner analysis.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -187,7 +187,7 @@ export const UploadFolderModal: React.FC<UploadFolderModalProps> = ({
                 }}
                 className="text-emerald-500 hover:underline font-semibold"
               >
-                Restore WhatsApp Sample Dataset
+                Restore Phone Storage Sample Dataset
               </button>
             </div>
           )}

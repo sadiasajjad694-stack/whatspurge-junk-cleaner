@@ -100,7 +100,7 @@ export const DuplicateManager: React.FC<DuplicateManagerProps> = ({
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
-          No Duplicate WhatsApp Media Found
+          No Duplicate Phone Media Found
         </h3>
         <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
           All photos, forwarded meme videos, and documents are unique single copies. No extra storage is wasted on duplicate forwards.

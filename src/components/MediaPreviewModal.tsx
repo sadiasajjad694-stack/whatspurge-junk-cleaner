@@ -28,7 +28,7 @@ export const MediaPreviewModal: React.FC<MediaPreviewModalProps> = ({
   const handleDownload = () => {
     // Generate text/dummy file download for real responsiveness
     const element = document.createElement('a');
-    const file = new Blob([`WhatsApp File Export: ${item.name}\nSize: ${formatBytes(item.sizeBytes)}\nChat: ${item.chatOrigin}`], {
+    const file = new Blob([`Wpurge File Export: ${item.name}\nSize: ${formatBytes(item.sizeBytes)}\nSource: ${item.chatOrigin}`], {
       type: 'text/plain',
     });
     element.href = URL.createObjectURL(file);
@@ -134,7 +134,7 @@ export const MediaPreviewModal: React.FC<MediaPreviewModalProps> = ({
                   {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
                 </button>
                 <div className="flex-1">
-                  <span className="text-xs text-slate-400 block font-medium">WhatsApp Audio Note</span>
+                  <span className="text-xs text-slate-400 block font-medium">Voice Audio Note</span>
                   <span className="text-sm font-bold text-white block">{item.name}</span>
                 </div>
                 <div className="text-right">
@@ -185,7 +185,7 @@ export const MediaPreviewModal: React.FC<MediaPreviewModalProps> = ({
               </h4>
               <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                 {item.category === 'backups'
-                  ? 'Local WhatsApp Database encrypted with crypt14'
+                  ? 'Local Encrypted Database Backup (.crypt14)'
                   : item.mimeType}
               </p>
               <div className="inline-block py-1.5 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">

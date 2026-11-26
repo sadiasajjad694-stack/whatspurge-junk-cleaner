@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Wpurge - Phone Cleaner & Storage Manager",
+  "short_name": "Wpurge",
+  "description": "Wpurge is a smart Phone Cleaner and Storage Cleaner built to help you Free Up Space effortlessly. Use the Junk Cleaner, Cache Cleaner, and Large Files finder to inspect temp cache, duplicate media, and heavy files safely.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#00C853",
+  "background_color": "#0b141a",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

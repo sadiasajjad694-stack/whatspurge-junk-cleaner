@@ -1,5 +1,5 @@
 import React from 'react';
-import { HardDrive, Trash2, CheckCircle2, AlertTriangle, ArrowRight, ShieldCheck } from 'lucide-react';
+import { HardDrive, Trash2, CheckCircle2, AlertTriangle, ArrowRight, ShieldCheck, Zap, Crown } from 'lucide-react';
 import { StorageStats, MediaCategory } from '../types/cleaner';
 import { formatBytes, getCategoryLabel, getCategoryTheme } from '../utils/formatters';
 
@@ -8,6 +8,9 @@ interface StorageGaugeProps {
   onCleanJunk: () => void;
   onSelectCategory: (category: MediaCategory) => void;
   isCleaning: boolean;
+  isAdLoading?: boolean;
+  onDeepCleanPro?: () => void;
+  isProActive?: boolean;
 }
 
 export const StorageGauge: React.FC<StorageGaugeProps> = ({
@@ -15,6 +18,9 @@ export const StorageGauge: React.FC<StorageGaugeProps> = ({
   onCleanJunk,
   onSelectCategory,
   isCleaning,
+  isAdLoading = false,
+  onDeepCleanPro,
+  isProActive,
 }) => {
   const whatsAppPercentOfDevice = Math.min(
     100,
@@ -79,14 +85,14 @@ export const StorageGauge: React.FC<StorageGaugeProps> = ({
                 {formatBytes(stats.junkRecommendedBytes)}
               </span>
               <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-                {junkPercentOfWhatsApp}% of WhatsApp Data
+                {junkPercentOfWhatsApp}% of Scanned Storage
               </span>
             </div>
           </div>
 
           <div className="mt-3 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
             <HardDrive className="w-3.5 h-3.5 text-slate-400" />
-            <span>Total WhatsApp size:</span>
+            <span>Total scanned media:</span>
             <span className="font-semibold text-slate-900 dark:text-slate-200 tabular-nums">
               {formatBytes(stats.whatsAppTotalBytes)}
             </span>
@@ -96,33 +102,51 @@ export const StorageGauge: React.FC<StorageGaugeProps> = ({
           <div className="mt-6 w-full max-w-xs">
             <button
               onClick={onCleanJunk}
-              disabled={stats.junkRecommendedBytes === 0 || isCleaning}
+              disabled={stats.junkRecommendedBytes === 0 || isCleaning || isAdLoading}
               className={`w-full py-3 px-5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md ${
-                stats.junkRecommendedBytes > 0 && !isCleaning
+                stats.junkRecommendedBytes > 0 && !isCleaning && !isAdLoading
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/25 active:scale-[0.98]'
                   : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed shadow-none'
               }`}
             >
-              {isCleaning ? (
+              {isCleaning || isAdLoading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Purging Junk Files...</span>
+                  <span>{isAdLoading ? 'Loading Google Ad...' : 'Purging Junk Files...'}</span>
                 </>
               ) : stats.junkRecommendedBytes > 0 ? (
                 <>
                   <Trash2 className="w-4 h-4" />
-                  <span>Clean {formatBytes(stats.junkRecommendedBytes)} Now</span>
+                  <span>Clean Now / Optimize ({formatBytes(stats.junkRecommendedBytes)})</span>
                 </>
               ) : (
                 <>
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  <span>WhatsApp is Clean</span>
+                  <span>Phone Storage is Clean</span>
                 </>
               )}
             </button>
+            {/* Deep Clean / Watch Ad to Unlock button (Rewarded Ad) */}
+            {onDeepCleanPro && (
+              <button
+                onClick={onDeepCleanPro}
+                disabled={isAdLoading || isCleaning}
+                className={`w-full mt-2.5 py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all border disabled:opacity-60 ${
+                  isProActive
+                    ? 'bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/20'
+                    : 'bg-gradient-to-r from-amber-500/15 via-emerald-500/15 to-teal-500/15 text-slate-800 dark:text-slate-100 border-amber-500/30 hover:border-amber-500/60 hover:bg-amber-500/20 shadow-xs'
+                } active:scale-[0.98]`}
+              >
+                <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <span>
+                  {isProActive ? 'Run Pro Deep Clean ⚡' : 'Watch Ad to Unlock Pro'}
+                </span>
+              </button>
+            )}
+
             <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-2 text-center flex items-center justify-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Safe clean: Personal chats and latest backup kept intact</span>
+              <span>Safe Junk Cleaner: Personal files and latest backup kept intact</span>
             </p>
           </div>
         </div>
@@ -132,7 +156,7 @@ export const StorageGauge: React.FC<StorageGaugeProps> = ({
           <div>
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                WhatsApp Storage Distribution
+                Storage Cleaner Distribution
               </h3>
               <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 {whatsAppPercentOfDevice}% of {formatBytes(stats.totalDeviceBytes)} Storage
@@ -214,7 +238,7 @@ export const StorageGauge: React.FC<StorageGaugeProps> = ({
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
               <span>Free space: {formatBytes(stats.totalDeviceBytes - stats.usedDeviceBytes)}</span>
-              <span>WhatsApp takes {formatBytes(stats.whatsAppTotalBytes)}</span>
+              <span>Scanned media takes {formatBytes(stats.whatsAppTotalBytes)}</span>
             </div>
           </div>
         </div>

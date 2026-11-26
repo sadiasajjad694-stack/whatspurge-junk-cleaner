@@ -5,7 +5,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'img-1',
     name: 'IMG-20261029-WA0034.jpg',
-    path: '/WhatsApp/Media/WhatsApp Images/IMG-20261029-WA0034.jpg',
+    path: '/Storage/Media/Images/IMG-20261029-WA0034.jpg',
     category: 'images',
     sizeBytes: 4200000, // 4.2 MB
     date: '2026-10-29T14:22:10Z',
@@ -19,7 +19,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'img-2',
     name: 'IMG-20261029-WA0035.jpg',
-    path: '/WhatsApp/Media/WhatsApp Images/Sent/IMG-20261029-WA0035.jpg',
+    path: '/Storage/Media/Images/Sent/IMG-20261029-WA0035.jpg',
     category: 'images',
     sizeBytes: 4200000,
     date: '2026-10-29T15:10:00Z',
@@ -34,7 +34,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'img-3',
     name: 'IMG-20261028-WA0019.jpg',
-    path: '/WhatsApp/Media/WhatsApp Images/IMG-20261028-WA0019.jpg',
+    path: '/Storage/Media/Images/IMG-20261028-WA0019.jpg',
     category: 'images',
     sizeBytes: 3100000,
     date: '2026-10-28T09:15:30Z',
@@ -46,7 +46,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'img-4',
     name: 'IMG-20261027-WA0004.jpg',
-    path: '/WhatsApp/Media/WhatsApp Images/IMG-20261027-WA0004.jpg',
+    path: '/Storage/Media/Images/IMG-20261027-WA0004.jpg',
     category: 'images',
     sizeBytes: 5400000,
     date: '2026-10-27T18:40:00Z',
@@ -58,7 +58,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'img-5',
     name: 'IMG-20261026-WA0088.jpg',
-    path: '/WhatsApp/Media/WhatsApp Images/IMG-20261026-WA0088.jpg',
+    path: '/Storage/Media/Images/IMG-20261026-WA0088.jpg',
     category: 'images',
     sizeBytes: 1850000,
     date: '2026-10-26T07:11:00Z',
@@ -72,7 +72,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'img-6',
     name: 'IMG-20261026-WA0090.jpg',
-    path: '/WhatsApp/Media/WhatsApp Images/IMG-20261026-WA0090.jpg',
+    path: '/Storage/Media/Images/IMG-20261026-WA0090.jpg',
     category: 'images',
     sizeBytes: 1850000,
     date: '2026-10-26T07:19:00Z',
@@ -87,7 +87,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'img-7',
     name: 'Screenshot_20261025-1102.png',
-    path: '/WhatsApp/Media/WhatsApp Images/Screenshot_20261025-1102.png',
+    path: '/Storage/Media/Images/Screenshot_20261025-1102.png',
     category: 'images',
     sizeBytes: 2400000,
     date: '2026-10-25T11:02:15Z',
@@ -101,7 +101,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'vid-1',
     name: 'VID-20261030-WA0001.mp4',
-    path: '/WhatsApp/Media/WhatsApp Video/VID-20261030-WA0001.mp4',
+    path: '/Storage/Media/Video/VID-20261030-WA0001.mp4',
     category: 'videos',
     sizeBytes: 98500000, // 98.5 MB
     date: '2026-10-30T19:30:00Z',
@@ -114,7 +114,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'vid-2',
     name: 'VID-20261028-WA0014.mp4',
-    path: '/WhatsApp/Media/WhatsApp Video/VID-20261028-WA0014.mp4',
+    path: '/Storage/Media/Video/VID-20261028-WA0014.mp4',
     category: 'videos',
     sizeBytes: 64200000, // 64.2 MB
     date: '2026-10-28T16:15:00Z',
@@ -129,7 +129,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'vid-3',
     name: 'VID-20261028-WA0015.mp4',
-    path: '/WhatsApp/Media/WhatsApp Video/Sent/VID-20261028-WA0015.mp4',
+    path: '/Storage/Media/Video/Sent/VID-20261028-WA0015.mp4',
     category: 'videos',
     sizeBytes: 64200000, // 64.2 MB duplicate sent to another group
     date: '2026-10-28T16:22:00Z',
@@ -145,7 +145,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'vid-4',
     name: 'VID-20261025-WA0008.mp4',
-    path: '/WhatsApp/Media/WhatsApp Video/VID-20261025-WA0008.mp4',
+    path: '/Storage/Media/Video/VID-20261025-WA0008.mp4',
     category: 'videos',
     sizeBytes: 44100000, // 44.1 MB
     date: '2026-10-25T13:40:00Z',
@@ -159,7 +159,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'vid-5',
     name: 'VID-20261023-WA0002.mp4',
-    path: '/WhatsApp/Media/WhatsApp Video/VID-20261023-WA0002.mp4',
+    path: '/Storage/Media/Video/VID-20261023-WA0002.mp4',
     category: 'videos',
     sizeBytes: 122000000, // 122 MB
     date: '2026-10-23T20:10:00Z',
@@ -174,7 +174,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'aud-1',
     name: 'PTT-20261031-WA0002.opus',
-    path: '/WhatsApp/Media/WhatsApp Voice Notes/202644/PTT-20261031-WA0002.opus',
+    path: '/Storage/Media/Voice Notes/202644/PTT-20261031-WA0002.opus',
     category: 'voice_notes',
     sizeBytes: 3800000, // 3.8 MB
     date: '2026-10-31T11:05:00Z',
@@ -186,7 +186,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'aud-2',
     name: 'PTT-20261029-WA0018.opus',
-    path: '/WhatsApp/Media/WhatsApp Voice Notes/202644/PTT-20261029-WA0018.opus',
+    path: '/Storage/Media/Voice Notes/202644/PTT-20261029-WA0018.opus',
     category: 'voice_notes',
     sizeBytes: 1200000, // 1.2 MB
     date: '2026-10-29T17:40:00Z',
@@ -198,7 +198,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'aud-3',
     name: 'PTT-20261027-WA0009.opus',
-    path: '/WhatsApp/Media/WhatsApp Voice Notes/202643/PTT-20261027-WA0009.opus',
+    path: '/Storage/Media/Voice Notes/202643/PTT-20261027-WA0009.opus',
     category: 'voice_notes',
     sizeBytes: 8400000, // 8.4 MB (accidental long pocket recording)
     date: '2026-10-27T08:12:00Z',
@@ -211,7 +211,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'aud-4',
     name: 'AUD-20261026-WA0005.mp3',
-    path: '/WhatsApp/Media/WhatsApp Audio/AUD-20261026-WA0005.mp3',
+    path: '/Storage/Media/Audio/AUD-20261026-WA0005.mp3',
     category: 'voice_notes',
     sizeBytes: 6700000,
     date: '2026-10-26T22:30:00Z',
@@ -225,7 +225,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'doc-1',
     name: 'Bank_Statement_Sept_2026.pdf',
-    path: '/WhatsApp/Media/WhatsApp Documents/Bank_Statement_Sept_2026.pdf',
+    path: '/Storage/Media/Documents/Bank_Statement_Sept_2026.pdf',
     category: 'documents',
     sizeBytes: 14500000, // 14.5 MB
     date: '2026-10-15T10:00:00Z',
@@ -236,7 +236,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'doc-2',
     name: 'Apartment_Lease_Agreement_Scan.pdf',
-    path: '/WhatsApp/Media/WhatsApp Documents/Apartment_Lease_Agreement_Scan.pdf',
+    path: '/Storage/Media/Documents/Apartment_Lease_Agreement_Scan.pdf',
     category: 'documents',
     sizeBytes: 28900000, // 28.9 MB
     date: '2026-10-18T14:45:00Z',
@@ -247,7 +247,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'doc-3',
     name: 'Forwarded_Diet_Plan_V3.pdf',
-    path: '/WhatsApp/Media/WhatsApp Documents/Forwarded_Diet_Plan_V3.pdf',
+    path: '/Storage/Media/Documents/Forwarded_Diet_Plan_V3.pdf',
     category: 'documents',
     sizeBytes: 18200000,
     date: '2026-10-20T08:00:00Z',
@@ -259,7 +259,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'doc-4',
     name: 'Tax_Filing_Form_1040_Blank.pdf',
-    path: '/WhatsApp/Media/WhatsApp Documents/Tax_Filing_Form_1040_Blank.pdf',
+    path: '/Storage/Media/Documents/Tax_Filing_Form_1040_Blank.pdf',
     category: 'documents',
     sizeBytes: 5200000,
     date: '2026-10-24T16:20:00Z',
@@ -272,7 +272,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stat-1',
     name: 'status_vid_4920492194.mp4',
-    path: '/WhatsApp/Media/.Statuses/status_vid_4920492194.mp4',
+    path: '/Storage/Media/.Statuses/status_vid_4920492194.mp4',
     category: 'statuses',
     sizeBytes: 16800000, // 16.8 MB
     date: '2026-10-31T21:00:00Z',
@@ -285,7 +285,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stat-2',
     name: 'status_vid_8830193810.mp4',
-    path: '/WhatsApp/Media/.Statuses/status_vid_8830193810.mp4',
+    path: '/Storage/Media/.Statuses/status_vid_8830193810.mp4',
     category: 'statuses',
     sizeBytes: 21400000, // 21.4 MB
     date: '2026-10-31T20:15:00Z',
@@ -298,7 +298,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stat-3',
     name: 'status_img_2940192841.jpg',
-    path: '/WhatsApp/Media/.Statuses/status_img_2940192841.jpg',
+    path: '/Storage/Media/.Statuses/status_img_2940192841.jpg',
     category: 'statuses',
     sizeBytes: 3100000,
     date: '2026-10-31T18:30:00Z',
@@ -311,7 +311,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stat-4',
     name: 'status_img_1092837492.jpg',
-    path: '/WhatsApp/Media/.Statuses/status_img_1092837492.jpg',
+    path: '/Storage/Media/.Statuses/status_img_1092837492.jpg',
     category: 'statuses',
     sizeBytes: 2900000,
     date: '2026-10-31T16:00:00Z',
@@ -324,7 +324,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stat-5',
     name: 'status_vid_5501928491.mp4',
-    path: '/WhatsApp/Media/.Statuses/status_vid_5501928491.mp4',
+    path: '/Storage/Media/.Statuses/status_vid_5501928491.mp4',
     category: 'statuses',
     sizeBytes: 28500000, // 28.5 MB
     date: '2026-10-30T23:50:00Z',
@@ -339,7 +339,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stk-1',
     name: 'STK-20261028-WA0001.webp',
-    path: '/WhatsApp/Media/WhatsApp Stickers/STK-20261028-WA0001.webp',
+    path: '/Storage/Media/Stickers/STK-20261028-WA0001.webp',
     category: 'stickers',
     sizeBytes: 480000,
     date: '2026-10-28T14:10:00Z',
@@ -352,7 +352,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stk-2',
     name: 'STK-20261028-WA0002.webp',
-    path: '/WhatsApp/Media/WhatsApp Stickers/STK-20261028-WA0002.webp',
+    path: '/Storage/Media/Stickers/STK-20261028-WA0002.webp',
     category: 'stickers',
     sizeBytes: 480000,
     date: '2026-10-28T15:20:00Z',
@@ -366,7 +366,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stk-3',
     name: 'GIF-20261027-WA0003.mp4',
-    path: '/WhatsApp/Media/WhatsApp Animated Gifs/GIF-20261027-WA0003.mp4',
+    path: '/Storage/Media/Animated Gifs/GIF-20261027-WA0003.mp4',
     category: 'stickers',
     sizeBytes: 3800000,
     date: '2026-10-27T12:00:00Z',
@@ -378,7 +378,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'stk-4',
     name: 'STK-20261029-WA0044.webp',
-    path: '/WhatsApp/Media/WhatsApp Stickers/STK-20261029-WA0044.webp',
+    path: '/Storage/Media/Stickers/STK-20261029-WA0044.webp',
     category: 'stickers',
     sizeBytes: 520000,
     date: '2026-10-29T10:15:00Z',
@@ -391,7 +391,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'db-1',
     name: 'msgstore.db.crypt14', // Active today's backup (Keep!)
-    path: '/WhatsApp/Databases/msgstore.db.crypt14',
+    path: '/Storage/Backups/msgstore.db.crypt14',
     category: 'backups',
     sizeBytes: 324000000, // 324 MB
     date: '2026-11-01T02:00:00Z',
@@ -403,7 +403,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'db-2',
     name: 'msgstore-2026-10-31.1.db.crypt14',
-    path: '/WhatsApp/Databases/msgstore-2026-10-31.1.db.crypt14',
+    path: '/Storage/Backups/msgstore-2026-10-31.1.db.crypt14',
     category: 'backups',
     sizeBytes: 320000000, // 320 MB
     date: '2026-10-31T02:00:00Z',
@@ -415,7 +415,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'db-3',
     name: 'msgstore-2026-10-30.1.db.crypt14',
-    path: '/WhatsApp/Databases/msgstore-2026-10-30.1.db.crypt14',
+    path: '/Storage/Backups/msgstore-2026-10-30.1.db.crypt14',
     category: 'backups',
     sizeBytes: 316000000, // 316 MB
     date: '2026-10-30T02:00:00Z',
@@ -427,7 +427,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'db-4',
     name: 'msgstore-2026-10-29.1.db.crypt14',
-    path: '/WhatsApp/Databases/msgstore-2026-10-29.1.db.crypt14',
+    path: '/Storage/Backups/msgstore-2026-10-29.1.db.crypt14',
     category: 'backups',
     sizeBytes: 312000000, // 312 MB
     date: '2026-10-29T02:00:00Z',
@@ -439,7 +439,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'db-5',
     name: 'msgstore-2026-10-28.1.db.crypt14',
-    path: '/WhatsApp/Databases/msgstore-2026-10-28.1.db.crypt14',
+    path: '/Storage/Backups/msgstore-2026-10-28.1.db.crypt14',
     category: 'backups',
     sizeBytes: 308000000, // 308 MB
     date: '2026-10-28T02:00:00Z',
@@ -451,7 +451,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'db-6',
     name: 'msgstore-2026-10-27.1.db.crypt14',
-    path: '/WhatsApp/Databases/msgstore-2026-10-27.1.db.crypt14',
+    path: '/Storage/Backups/msgstore-2026-10-27.1.db.crypt14',
     category: 'backups',
     sizeBytes: 304000000, // 304 MB
     date: '2026-10-27T02:00:00Z',
@@ -463,7 +463,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'db-7',
     name: 'msgstore-2026-10-26.1.db.crypt14',
-    path: '/WhatsApp/Databases/msgstore-2026-10-26.1.db.crypt14',
+    path: '/Storage/Backups/msgstore-2026-10-26.1.db.crypt14',
     category: 'backups',
     sizeBytes: 300000000, // 300 MB
     date: '2026-10-26T02:00:00Z',
@@ -477,7 +477,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'cac-1',
     name: '.nomedia_dump_cache.tmp',
-    path: '/WhatsApp/Media/.Shared/temp/.nomedia_dump_cache.tmp',
+    path: '/Storage/Media/.Shared/temp/.nomedia_dump_cache.tmp',
     category: 'cache',
     sizeBytes: 38400000, // 38.4 MB
     date: '2026-10-30T10:11:00Z',
@@ -489,7 +489,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'cac-2',
     name: 'wa_crash_log_20261024.trace',
-    path: '/WhatsApp/Media/.Shared/logs/wa_crash_log_20261024.trace',
+    path: '/Storage/Media/.Shared/logs/wa_crash_log_20261024.trace',
     category: 'cache',
     sizeBytes: 14200000, // 14.2 MB
     date: '2026-10-24T18:40:00Z',
@@ -501,7 +501,7 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
   {
     id: 'cac-3',
     name: 'media_stream_buffer_991.part',
-    path: '/WhatsApp/Media/.Shared/temp/media_stream_buffer_991.part',
+    path: '/Storage/Media/.Shared/temp/media_stream_buffer_991.part',
     category: 'cache',
     sizeBytes: 52100000, // 52.1 MB
     date: '2026-10-28T04:12:00Z',
@@ -515,8 +515,8 @@ export const INITIAL_WHATSAPP_ITEMS: WhatsAppMediaItem[] = [
 export const INITIAL_CLEANING_RULES: CleaningRule[] = [
   {
     id: 'rule-status-cache',
-    title: 'Purge Expired Status Cache',
-    description: 'WhatsApp downloads full resolution videos and images for every status you view into a hidden .Statuses folder and keeps them.',
+    title: 'Purge Expired Status & Temp Cache',
+    description: 'Messaging apps download full resolution videos and images for every status you view into a hidden .Statuses cache folder and keep them.',
     category: 'statuses',
     enabled: true,
     potentialSavingsBytes: 72700000, // 72.7 MB
@@ -524,7 +524,7 @@ export const INITIAL_CLEANING_RULES: CleaningRule[] = [
   {
     id: 'rule-old-backups',
     title: 'Prune Redundant Database Backups',
-    description: 'WhatsApp creates a 300MB+ daily local backup every night, retaining 7 days simultaneously. Keep latest 1 snapshot and free the rest.',
+    description: 'Messaging apps create a 300MB+ daily local backup every night, retaining 7 days simultaneously. Keep latest 1 snapshot and free up space.',
     category: 'backups',
     enabled: true,
     potentialSavingsBytes: 1880000000, // 1.88 GB!
@@ -532,7 +532,7 @@ export const INITIAL_CLEANING_RULES: CleaningRule[] = [
   {
     id: 'rule-duplicate-media',
     title: 'Clean Duplicate Forwards (Keep Original)',
-    description: 'Detects photos and videos forwarded across multiple WhatsApp groups, keeping 1 master copy and purging replicas.',
+    description: 'Detects photos and large files forwarded across multiple chat groups, keeping 1 master copy and purging replicas.',
     category: 'images',
     enabled: true,
     potentialSavingsBytes: 70250000, // 70.2 MB
@@ -540,7 +540,7 @@ export const INITIAL_CLEANING_RULES: CleaningRule[] = [
   {
     id: 'rule-temp-cache',
     title: 'Delete Broken Downloads & Cache Parts',
-    description: 'Remove orphaned .tmp, .part video stream buffers, and crash trace logs that provide zero user value.',
+    description: 'Remove orphaned .tmp, .part video stream buffers, and crash trace logs with the Cache Cleaner.',
     category: 'cache',
     enabled: true,
     potentialSavingsBytes: 104700000, // 104.7 MB
@@ -548,7 +548,7 @@ export const INITIAL_CLEANING_RULES: CleaningRule[] = [
   {
     id: 'rule-sent-media',
     title: 'Sent Media Clones',
-    description: 'When you send a photo or video, WhatsApp creates a compressed clone in the "Sent" folder besides your camera roll original.',
+    description: 'When you send a photo or video, apps create a compressed clone in the "Sent" folder besides your camera roll original.',
     category: 'all',
     enabled: false,
     potentialSavingsBytes: 68400000,

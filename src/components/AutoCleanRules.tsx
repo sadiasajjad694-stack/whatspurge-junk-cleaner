@@ -48,7 +48,7 @@ export const AutoCleanRules: React.FC<AutoCleanRulesProps> = ({
             </h3>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Configure automated policies to keep WhatsApp lean without touching your important personal photos.
+            Configure automated Junk Cleaner policies to keep phone storage lean without touching your important personal photos.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export const AutoCleanRules: React.FC<AutoCleanRulesProps> = ({
           Auto-Cleaning Routine Frequency
         </h4>
         <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-          How frequently should WhatsPurge scan and alert you to flush status caches and redundant database snapshots?
+          How frequently should Wpurge scan and alert you to flush temp caches and redundant backup snapshots?
         </p>
 
         <div className="grid grid-cols-3 gap-3 max-w-md">
@@ -141,7 +141,7 @@ export const AutoCleanRules: React.FC<AutoCleanRulesProps> = ({
         </div>
       </div>
 
-      {/* WhatsApp Official Settings Best Practices Guide Callout */}
+      {/* Phone Storage Official Settings Best Practices Guide Callout */}
       <div className="bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-500/20 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
@@ -149,10 +149,10 @@ export const AutoCleanRules: React.FC<AutoCleanRulesProps> = ({
             <span>Prevent Future Junk Storage</span>
           </div>
           <h4 className="text-base font-bold text-white">
-            WhatsApp Settings Storage Walkthrough
+            Phone Storage Settings Walkthrough
           </h4>
           <p className="text-xs text-slate-400 max-w-xl">
-            Learn how to turn off WhatsApp "Media Auto-Download" and enable Disappearing Messages to prevent groups from quietly downloading gigabytes of junk into your phone.
+            Learn how to turn off "Media Auto-Download" and enable auto-cleanup rules in your messaging apps to prevent groups from quietly downloading gigabytes of junk into your phone.
           </p>
         </div>
 

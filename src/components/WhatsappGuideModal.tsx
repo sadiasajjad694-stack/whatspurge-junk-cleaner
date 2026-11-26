@@ -21,10 +21,10 @@ export const WhatsappGuideModal: React.FC<WhatsappGuideModalProps> = ({ isOpen, 
             </div>
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                How to Stop WhatsApp from Filling Storage
+                How to Stop Apps from Filling Phone Storage
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Official in-app configuration steps for Android & iOS
+                Recommended storage configuration steps for Android &amp; iOS
               </p>
             </div>
           </div>
@@ -48,10 +48,10 @@ export const WhatsappGuideModal: React.FC<WhatsappGuideModalProps> = ({ isOpen, 
                 <span>Disable "Media Auto-Download"</span>
               </h4>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                By default, WhatsApp automatically saves every photo, video, and audio note from groups directly onto your phone storage.
+                By default, messaging apps automatically save every photo, video, and audio note from groups directly onto your phone storage.
               </p>
               <div className="mt-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 font-mono">
-                WhatsApp &gt; Settings &gt; Storage and Data &gt; Media Auto-Download &gt; Set Photos, Videos &amp; Audio to <strong>"No Media" (Off)</strong>.
+                App Settings &gt; Storage and Data &gt; Media Auto-Download &gt; Set Photos, Videos &amp; Audio to <strong>"No Media" (Off)</strong>.
               </div>
             </div>
           </div>
@@ -63,13 +63,13 @@ export const WhatsappGuideModal: React.FC<WhatsappGuideModalProps> = ({ isOpen, 
             </span>
             <div className="space-y-1">
               <h4 className="font-bold text-slate-900 dark:text-white">
-                Turn on "Disappearing Messages" for Busy Groups
+                Turn on "Auto-Expire Media" for Busy Groups
               </h4>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 School, neighborhood, and meme groups generate dozens of megabytes daily that you will never look at again.
               </p>
               <div className="mt-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 font-mono">
-                Open Group Info &gt; Disappearing Messages &gt; Select <strong>7 Days</strong> or <strong>90 Days</strong>.
+                Open Group Info &gt; Temporary Messages / Media Retention &gt; Select <strong>7 Days</strong> or <strong>90 Days</strong>.
               </div>
             </div>
           </div>
@@ -81,20 +81,20 @@ export const WhatsappGuideModal: React.FC<WhatsappGuideModalProps> = ({ isOpen, 
             </span>
             <div className="space-y-1">
               <h4 className="font-bold text-slate-900 dark:text-white">
-                Review WhatsApp's Native "Manage Storage"
+                Review Native "Manage Storage" Settings
               </h4>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                WhatsApp has a built-in breakdown sorted by largest chat threads:
+                Your phone and messaging apps include a built-in breakdown sorted by largest files:
               </p>
               <div className="mt-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 font-mono">
-                WhatsApp &gt; Settings &gt; Storage and Data &gt; <strong>Manage Storage</strong> &gt; Review "Larger than 5MB" and "Forwarded many times".
+                Device Settings &gt; Storage &gt; <strong>Manage Storage</strong> &gt; Review "Larger than 5MB" and "Forwarded many times".
               </div>
             </div>
           </div>
 
           <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>WhatsPurge safely cleans status caches, duplicate forwards, and old backups without deleting your active chat history.</span>
+            <span>Wpurge safely identifies temp caches, duplicate forwards, and old backups without deleting your active personal files.</span>
           </div>
         </div>
 

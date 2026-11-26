@@ -1,5 +1,6 @@
 import React from 'react';
-import { Sparkles, Moon, Sun, Trash2, Smartphone } from 'lucide-react';
+import { Sparkles, Moon, Sun, Trash2, Smartphone, Crown } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface NavbarProps {
   currentTab: 'dashboard' | 'explorer' | 'duplicates' | 'large' | 'rules';
@@ -10,6 +11,8 @@ interface NavbarProps {
   isDark: boolean;
   toggleDark: () => void;
   onOpenUpload: () => void;
+  isProActive?: boolean;
+  onOpenUnlockPro?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -21,6 +24,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   isDark,
   toggleDark,
   onOpenUpload,
+  isProActive,
+  onOpenUnlockPro,
 }) => {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
@@ -31,11 +36,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 flex items-center gap-2.5 text-left focus:outline-none group"
         >
           <img
-            src="/assets/aistudio/image_20261102_084642_84ba4b1c.jpg"
-            alt="WhatsPurge App Logo"
+            src="/pwa-192x192.png"
+            alt="Wpurge Logo"
             className="w-8 h-8 rounded-lg object-contain shadow-sm group-hover:scale-105 transition-transform shrink-0"
           />
-          <span>WhatsPurge</span>
+          <span className="flex items-baseline gap-1.5">
+            <span>Wpurge</span>
+            <span className="hidden xl:inline text-xs font-medium text-slate-500 dark:text-slate-400">
+              - Phone Cleaner &amp; Storage Manager
+            </span>
+          </span>
         </button>
 
         {/* Zone 2: 4-5 nav links, 1-2 word labels, single-line */}
@@ -120,6 +130,24 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
+
+          {onOpenUnlockPro && (
+            <button
+              onClick={onOpenUnlockPro}
+              title="Watch Ad to Unlock Pro Deep Clean (Google AdMob Rewarded Ad)"
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 border ${
+                isProActive
+                  ? 'bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/30'
+                  : 'bg-gradient-to-r from-amber-500 to-emerald-600 text-white border-transparent hover:opacity-90 shadow-sm shadow-amber-500/20 active:scale-95'
+              }`}
+            >
+              <Crown className="w-3.5 h-3.5 text-amber-300" />
+              <span>{isProActive ? 'Pro Active' : 'Watch Ad to Unlock'}</span>
+            </button>
+          )}
+
+          {/* PWA In-App Install Button */}
+          <PWAInstallButton />
 
           <button
             onClick={onOpenScan}

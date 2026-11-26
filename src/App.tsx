@@ -20,10 +20,15 @@ import {
   History,
   Layers,
   HelpCircle,
+  Zap,
+  Crown,
 } from 'lucide-react';
 import { WhatsAppMediaItem, StorageStats, CleaningRule, MediaCategory, CleaningLog } from './types/cleaner';
 import { INITIAL_WHATSAPP_ITEMS, INITIAL_CLEANING_RULES } from './data/mockWhatsappData';
 import { formatBytes, formatDate } from './utils/formatters';
+
+// Services
+import { adMobService } from './services/adMobService';
 
 // Components
 import { Navbar } from './components/Navbar';
@@ -37,6 +42,8 @@ import { MediaPreviewModal } from './components/MediaPreviewModal';
 import { RecycleBinModal } from './components/RecycleBinModal';
 import { WhatsappGuideModal } from './components/WhatsappGuideModal';
 import { UploadFolderModal } from './components/UploadFolderModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { WpurgQuickHelperCard } from './components/WpurgQuickHelperCard';
 
 export default function App() {
   // Theme state
@@ -51,6 +58,10 @@ export default function App() {
       document.documentElement.classList.remove('dark');
     }
   }, [isDark]);
+
+  useEffect(() => {
+    void adMobService.initializeSDK();
+  }, []);
 
   const toggleDark = () => {
     setIsDark((prev) => !prev);
@@ -81,6 +92,10 @@ export default function App() {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [isWhatsappGuideOpen, setIsWhatsappGuideOpen] = useState(false);
   const [previewItem, setPreviewItem] = useState<WhatsAppMediaItem | null>(null);
+
+  // AdMob states & Pro status
+  const [isAdLoading, setIsAdLoading] = useState(false);
+  const [proStatus, setProStatus] = useState(() => adMobService.isProActive());
 
   // Feedback states
   const [isCleaningJunk, setIsCleaningJunk] = useState(false);
@@ -151,8 +166,8 @@ export default function App() {
     setTimeout(() => setCelebrationNotice(null), 3500);
   };
 
-  // One-tap clean recommended junk
-  const handleCleanRecommendedJunk = () => {
+  // Internal execution of recommended clean
+  const executeCleanRecommendedJunk = () => {
     const junkItems = items.filter((i) => i.isJunkRecommended);
     if (junkItems.length === 0) return;
 
@@ -161,6 +176,122 @@ export default function App() {
       handleDeleteItems(junkItems.map((i) => i.id));
       setIsCleaningJunk(false);
     }, 700);
+  };
+
+  // Helper to show real Google AdMob Interstitial (1 per 5 mins) before proceeding
+  const runWithInterstitialAd = (
+    triggerSource: 'clean_now' | 'scan_complete',
+    action: () => void
+  ) => {
+    const check = adMobService.canShowInterstitial();
+    if (!check.canShow) {
+      action();
+      return;
+    }
+
+    setIsAdLoading(true);
+    void adMobService.loadAndShowInterstitial(triggerSource, {
+      onDismissed: () => {
+        setIsAdLoading(false);
+        action();
+      },
+    });
+  };
+
+  // One-tap Clean Now / Optimize with AdMob Interstitial (1 per 5 mins)
+  const handleCleanRecommendedJunk = () => {
+    runWithInterstitialAd('clean_now', executeCleanRecommendedJunk);
+  };
+
+  // Scan complete handler with AdMob Interstitial (1 per 5 mins)
+  const handleScanCompleteWithAdCheck = () => {
+    setIsScanOpen(false);
+    runWithInterstitialAd('scan_complete', () => {
+      setSelectedCategory('all');
+      setCurrentTab('explorer');
+    });
+  };
+
+  // Deep Clean Execution (purges recommended junk + sent duplicates + cache)
+  const runDeepCleanProcess = () => {
+    setIsCleaningJunk(true);
+    setTimeout(() => {
+      const toClean = items.filter(
+        (i) => i.isJunkRecommended || (i.isDuplicate && i.direction === 'sent') || i.category === 'cache'
+      );
+      if (toClean.length > 0) {
+        handleDeleteItems(toClean.map((i) => i.id));
+        setCelebrationNotice(`⚡ PRO Deep Clean finished! Reclaimed ${formatBytes(toClean.reduce((a, b) => a + b.sizeBytes, 0))}`);
+      } else {
+        setCelebrationNotice('⚡ PRO Deep Clean: All junk & duplicate media already cleared!');
+      }
+      setIsCleaningJunk(false);
+      setTimeout(() => setCelebrationNotice(null), 4000);
+    }, 800);
+  };
+
+  const handleRewardEarned = () => {
+    setProStatus(adMobService.isProActive());
+    setCelebrationNotice('🎉 Reward Earned! Pro Deep Clean Unlocked for 24 Hours!');
+    setTimeout(() => setCelebrationNotice(null), 4500);
+    runDeepCleanProcess();
+  };
+
+  // Triggered on "Watch Ad to Unlock" (Real Google AdMob Rewarded Ad, max 2 per 15 min)
+  const handleTriggerDeepClean = () => {
+    const currentPro = adMobService.isProActive();
+    if (currentPro.active) {
+      runDeepCleanProcess();
+      return;
+    }
+
+    const check = adMobService.canShowRewarded();
+    if (!check.canShow) {
+      setCelebrationNotice(`Rewarded Ad limit reached (2 per 15 min). Next ad in ${check.cooldownSeconds}s.`);
+      setTimeout(() => setCelebrationNotice(null), 4000);
+      return;
+    }
+
+    setIsAdLoading(true);
+    void adMobService.loadAndShowRewarded({
+      onRewarded: () => {
+        handleRewardEarned();
+      },
+      onDismissed: (outcome, detail) => {
+        setIsAdLoading(false);
+        if (outcome === 'dismissed') {
+          setCelebrationNotice('Watch the full video ad to unlock 24h Pro Deep Clean.');
+          setTimeout(() => setCelebrationNotice(null), 3500);
+        } else if (outcome === 'unavailable') {
+          const notice =
+            detail === 'native_android_required'
+              ? 'Real Google AdMob Rewarded Video runs inside the Android APK build.'
+              : 'Ad currently unavailable from Google AdMob. Please try again shortly.';
+          setCelebrationNotice(notice);
+          setTimeout(() => setCelebrationNotice(null), 4000);
+        }
+      },
+    });
+  };
+
+  // WPURG Helper Card Actions (with AdMob Interstitial Ad triggers)
+  const handleOpenStorageFromCard = () => {
+    runWithInterstitialAd('clean_now', () => {
+      setCurrentTab('explorer');
+      setSelectedCategory('all');
+    });
+  };
+
+  const handleCheckCacheFromCard = () => {
+    runWithInterstitialAd('scan_complete', () => {
+      setIsScanOpen(true);
+    });
+  };
+
+  const handleShowLargeFilesFromCard = () => {
+    runWithInterstitialAd('clean_now', () => {
+      setCurrentTab('large');
+    });
   };
 
   // Restore from trash
@@ -231,6 +362,8 @@ export default function App() {
         isDark={isDark}
         toggleDark={toggleDark}
         onOpenUpload={() => setIsUploadOpen(true)}
+        isProActive={proStatus.active}
+        onOpenUnlockPro={handleTriggerDeepClean}
       />
 
       {/* Reclaimed toast notice */}
@@ -247,6 +380,13 @@ export default function App() {
         {/* Tab 1: Dashboard / Overview */}
         {currentTab === 'dashboard' && (
           <div className="space-y-6">
+            {/* WPURG Smart Storage Cleaner Card (User Request) */}
+            <WpurgQuickHelperCard
+              onOpenStorage={handleOpenStorageFromCard}
+              onCheckCache={handleCheckCacheFromCard}
+              onShowLargeFiles={handleShowLargeFilesFromCard}
+            />
+
             {/* Storage Gauge Card */}
             <StorageGauge
               stats={stats}
@@ -256,6 +396,9 @@ export default function App() {
                 setCurrentTab('explorer');
               }}
               isCleaning={isCleaningJunk}
+              isAdLoading={isAdLoading}
+              onDeepCleanPro={handleTriggerDeepClean}
+              isProActive={proStatus.active}
             />
 
             {/* Quick Action Bento Grid */}
@@ -310,7 +453,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Card 3: Storage Tips & WhatsApp Rules */}
+              {/* Card 3: Storage Tips & Phone Cleaner Rules */}
               <div
                 onClick={() => setIsWhatsappGuideOpen(true)}
                 className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-emerald-500/50 hover:shadow-md transition-all cursor-pointer group"
@@ -328,7 +471,7 @@ export default function App() {
                   Stop Storage Bleed
                 </h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-                  Learn how to turn off WhatsApp media auto-download to save up to 10GB monthly.
+                  Learn how to turn off automatic media downloads and use Storage Cleaner habits to free up to 10GB monthly.
                 </p>
                 <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
                   3 simple steps
@@ -471,10 +614,7 @@ export default function App() {
       <ScannerModal
         isOpen={isScanOpen}
         onClose={() => setIsScanOpen(false)}
-        onScanComplete={() => {
-          setSelectedCategory('all');
-          setCurrentTab('explorer');
-        }}
+        onScanComplete={handleScanCompleteWithAdCheck}
         currentJunkBytes={stats.junkRecommendedBytes}
       />
 
@@ -505,6 +645,9 @@ export default function App() {
         onResetDemoData={handleResetDemoData}
         isRealDataActive={isRealDataActive}
       />
+
+      {/* PWA Offline Connectivity Indicator */}
+      <OfflineIndicator />
     </div>
   );
 }
